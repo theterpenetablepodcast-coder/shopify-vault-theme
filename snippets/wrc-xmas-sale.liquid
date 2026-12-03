@@ -1,0 +1,34 @@
+{%- comment -%}
+  WRC Christmas Sale 2026: outputs the sale percent for a product, or 0.
+  The discount itself is 8 automatic discounts in Shopify ("WRC Christmas Sale — N% off"),
+  which the cart applies and which never stack with codes. This snippet only draws the
+  crossed-out price on cards and product pages. It switches itself off at the same moment
+  the discounts end: 11:59:59 pm 25 Dec 2026 Melbourne (1798203599 = 2026-12-25T12:59:59Z).
+  Keep these tiers in step with the discounts. Safe to delete after Christmas.
+  Usage: capture with render 'wrc-xmas-sale', product: product
+{%- endcomment -%}
+{%- liquid
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign pct = 0
+  if now_s <= 1798203599
+    case product.id
+      when 8549892259975, 8550582878343, 8550886998151, 8919455170695
+        assign pct = 50
+      when 8549616779399, 8549953831047, 8550879330439, 8550887293063, 8550887489671, 8732442132615, 8808251228295
+        assign pct = 45
+      when 8549897896071, 8731123548295, 8808069922951
+        assign pct = 40
+      when 8549962416263, 8544733855879, 8791774953607, 8913551982727
+        assign pct = 35
+      when 8549895241863, 8550945423495, 8719662481543, 8727444979847, 8732427649159, 8743132037255, 8743931314311
+        assign pct = 30
+      when 8549824626823, 8549893603463, 8549976735879, 8651488297095
+        assign pct = 25
+      when 8552169341063, 8591828516999
+        assign pct = 20
+      when 8549946916999
+        assign pct = 15
+    endcase
+  endif
+  echo pct
+-%}
