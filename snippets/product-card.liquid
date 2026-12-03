@@ -36,16 +36,6 @@
   if compare_price > price
     assign on_sale = true
   endif
--%}
-{%- capture xmas_pct -%}{%- render 'wrc-xmas-sale', product: product -%}{%- endcapture -%}
-{%- liquid
-  assign xmas_pct = xmas_pct | strip | plus: 0
-  if xmas_pct > 0
-    assign compare_price = price
-    assign xmas_off = price | times: xmas_pct | divided_by: 100.0 | round
-    assign price = price | minus: xmas_off
-    assign on_sale = true
-  endif
   assign sold_out = true
   if product.available
     assign sold_out = false
