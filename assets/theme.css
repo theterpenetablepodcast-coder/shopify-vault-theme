@@ -4532,8 +4532,10 @@ body:not(.cg-page) .product-gallery__main { aspect-ratio: var(--main-ratio, 1); 
 .gallery-count { display: none; }
 
 @media (max-width: 1024px) {
-  /* Single column: a sticky gallery has nothing to stick against. */
-  body:not(.cg-page) .product-gallery { position: static; }
+  /* Single column: a sticky gallery has nothing to stick against, and on
+     Club pages it sat over the product details so they scrolled behind
+     the photos (no way to reach Add to Cart). Applies to both brands. */
+  .product-gallery { position: static; }
 }
 
 @media (max-width: 768px) {
