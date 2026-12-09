@@ -33,18 +33,19 @@
     label we stock — it belongs on product vendor badges and the About page,
     not in the site's own name.
   {%- endcomment -%}
-  {%- assign brand_line = shop.name -%}
+  {%- comment -%} Dec 2026: the store is The Cultivators Club, whatever the admin store name still says. {%- endcomment -%}
+  {%- assign brand_line = 'The Cultivators Club' -%}
 
   <title>
     {%- if template.name == 'index' -%}
       {%- comment -%} Online Store → Preferences → Homepage title; shop name if it's blank. {%- endcomment -%}
-      {{ page_title | default: brand_line }}
+      The Cultivators Club &mdash; Australian Streetwear for Growers
     {%- else -%}
       {{ page_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
       {%- comment -%} Club pages already name their own brand; the suffix only pushed them past Google's ~60 characters. {%- endcomment -%}
-      {%- unless page_title contains shop.name or is_club_page %} &ndash; {{ brand_line }}{% endunless -%}
+      {%- unless page_title contains brand_line or is_club_page %} &ndash; {{ brand_line }}{% endunless -%}
     {%- endif -%}
   </title>
 
@@ -53,7 +54,11 @@
     literal fallback the homepage has no page_description and no
     shop.description, so it was describing itself as just "The Wild Vault".
   {%- endcomment -%}
-  {%- assign meta_description = page_description
+  {%- assign home_description = '' -%}
+  {%- if template.name == 'index' -%}
+    {%- assign home_description = 'Australian streetwear for growers. Heavyweight hoodies, tees and headwear, made to order and shipped Australia-wide.' -%}
+  {%- endif -%}
+  {%- assign meta_description = home_description | default: page_description
       | default: shop.description
       | default: 'Australian streetwear for growers. Heavyweight hoodies, tees and headwear, made to order and shipped Australia-wide.' -%}
   <meta name="description" content="{{ meta_description | escape }}">
@@ -103,9 +108,10 @@
   {%- endif -%}
 
   {%- assign og_title = page_title | default: brand_line -%}
+  {%- if template.name == 'index' -%}{%- assign og_title = 'The Cultivators Club' -%}{%- endif -%}
 
   {%- assign og_description = meta_description -%}
-  <meta property="og:site_name"   content="{{ shop.name | escape }}">
+  <meta property="og:site_name"   content="{{ brand_line | escape }}">
   <meta property="og:type"        content="{{ og_type }}">
   <meta property="og:title"       content="{{ og_title | escape }}">
   <meta property="og:description" content="{{ og_description | escape }}">
