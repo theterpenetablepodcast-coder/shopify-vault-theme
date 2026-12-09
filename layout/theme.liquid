@@ -93,9 +93,7 @@
     {%- assign og_source = article.image -%}
     {%- assign og_type   = 'article' -%}
   {%- endif -%}
-  {%- if og_source == blank and settings.share_image != blank -%}
-    {%- assign og_source = settings.share_image -%}
-  {%- endif -%}
+  {%- comment -%} settings.share_image is the old Wild Vault card; the Club card is used instead below. {%- endcomment -%}
 
   {%- assign og_image = '' -%}
   {%- if og_source != blank -%}
@@ -107,6 +105,10 @@
     {%- endif -%}
   {%- endif -%}
 
+  {%- if og_source == blank -%}
+    {%- comment -%} Club share card (1200x630) for the homepage and any page without its own image. {%- endcomment -%}
+    {%- assign og_image = 'cc-share-card.png' | asset_url | prepend: 'https:' -%}
+  {%- endif -%}
   {%- assign og_title = page_title | default: brand_line -%}
   {%- if template.name == 'index' -%}{%- assign og_title = 'The Cultivators Club' -%}{%- endif -%}
 
