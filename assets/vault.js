@@ -254,20 +254,9 @@
         const compareEl = qs('.price-compare');
         const saveEl    = qs('.price-save');
 
-        /* WRC Christmas Sale: the product page carries data-xmas-pct while the sale runs
-           (the snippet stops adding it when the sale ends), so the price follows the size picked. */
-        const xmasPct = parseInt(qs('.product-info__price')?.dataset.xmasPct || '0', 10);
+        if (priceEl) priceEl.textContent = formatMoney(variant.price);
 
-        if (xmasPct > 0) {
-          const salePrice = variant.price - Math.round(variant.price * xmasPct / 100);
-          if (priceEl) priceEl.textContent = formatMoney(salePrice);
-          if (compareEl) { compareEl.textContent = formatMoney(variant.price); compareEl.style.display = ''; }
-          if (saveEl)    { saveEl.textContent = 'SAVE ' + xmasPct + '%'; saveEl.style.display = ''; }
-        } else if (priceEl) priceEl.textContent = formatMoney(variant.price);
-
-        if (xmasPct > 0) {
-          /* handled above */
-        } else if (variant.compare_at_price && variant.compare_at_price > variant.price) {
+        if (variant.compare_at_price && variant.compare_at_price > variant.price) {
           if (compareEl) { compareEl.textContent = formatMoney(variant.compare_at_price); compareEl.style.display = ''; }
           if (saveEl)    { saveEl.textContent = 'SAVE ' + formatMoney(variant.compare_at_price - variant.price); saveEl.style.display = ''; }
         } else {

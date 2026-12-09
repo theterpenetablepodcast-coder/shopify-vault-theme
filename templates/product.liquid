@@ -188,16 +188,7 @@
         <div class="jdgm-widget jdgm-preview-badge" data-id="{{ product.id }}" style="margin-bottom:14px;">{{ product.metafields.judgeme.badge }}</div>
 
         <!-- Price -->
-        {%- capture xmas_pct -%}{%- render 'wrc-xmas-sale', product: product -%}{%- endcapture -%}
-        {%- assign xmas_pct = xmas_pct | strip | plus: 0 -%}
-        <div class="product-info__price"{% if xmas_pct > 0 %} data-xmas-pct="{{ xmas_pct }}"{% endif %}>
-          {%- if xmas_pct > 0 -%}
-            {%- assign xmas_base = product.selected_or_first_available_variant.price -%}
-            {%- assign xmas_off = xmas_base | times: xmas_pct | divided_by: 100.0 | round -%}
-            <span class="price-current">{{ xmas_base | minus: xmas_off | money }}</span>
-            <span class="price-compare">{{ xmas_base | money }}</span>
-            <span class="price-save">SAVE {{ xmas_pct }}%</span>
-          {%- else -%}
+        <div class="product-info__price">
           <span class="price-current">
             {%- if product.price_varies -%}
               From {{ product.price_min | money }}
@@ -205,8 +196,7 @@
               {{ product.price | money }}
             {%- endif -%}
           </span>
-          {%- endif -%}
-          {%- if xmas_pct == 0 and product.compare_at_price > product.price -%}
+          {%- if product.compare_at_price > product.price -%}
             <span class="price-compare">{{ product.compare_at_price | money }}</span>
             <span class="price-save">
               SAVE {{ product.compare_at_price | minus: product.price | money }}
