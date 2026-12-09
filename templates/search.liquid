@@ -19,7 +19,7 @@
           {%- break -%}
         {%- endif -%}
       {%- endfor -%}
-      {%- unless result_is_club -%}{%- assign shown_count = shown_count | plus: 1 -%}{%- endunless -%}
+      {%- assign shown_count = shown_count | plus: 1 -%}
     {%- else -%}
       {%- assign shown_count = shown_count | plus: 1 -%}
     {%- endif -%}

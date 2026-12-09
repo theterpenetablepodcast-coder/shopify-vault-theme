@@ -1,0 +1,293 @@
+{%- comment -%}
+  The Cultivators Club landing page — the store's homepage since Dec 2026.
+  Ported from the standalone thecultivatorsclub.store site (Netlify), which
+  this replaces. Copy reworded where it said "members only": the Club is open
+  to everyone now. Styles are scoped under .ccl so they can't leak into the
+  rest of the theme.
+
+  The contact form still posts to the Club's Supabase `contact-form` function,
+  which emails the Club inbox. Newsletter signup lives in the footer.
+{%- endcomment -%}
+{%- assign feature = collections[section.settings.collection] -%}
+
+<div class="ccl">
+
+  <section class="ccl-hero">
+    {%- if section.settings.video_url != blank -%}
+      <video class="ccl-hero__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="{{ section.settings.video_url }}" type="video/mp4">
+      </video>
+    {%- endif -%}
+    <div class="ccl-hero__overlay"></div>
+
+    <div class="ccl-hero__content">
+      <p class="ccl-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      <img class="ccl-hero__mono" src="{{ 'cc-monogram-cream.png' | asset_url }}" alt="" width="160" height="160">
+      <div class="ccl-hero__signature">
+        <img class="ccl-hero__wordmark" src="{{ 'cc-signature-cream.png' | asset_url }}" alt="The Cultivators Club" width="1000" height="708">
+      </div>
+      <div class="ccl-hero__rule"></div>
+      <p class="ccl-hero__tagline">This isn't a product line.<br>This is the clubhouse.</p>
+      <a class="ccl-btn" href="/collections/the-cultivators-club"><span>Shop the Collection</span></a>
+    </div>
+
+    <div class="ccl-marquee" aria-hidden="true">
+      <div class="ccl-marquee__track">
+        {%- for i in (1..2) -%}
+          <span class="mi">Passion Over Perfection</span><span class="md">&#9670;</span>
+          <span class="mi">Soil Over Status</span><span class="md">&#9670;</span>
+          <span class="mi">Community Over Competition</span><span class="md">&#9670;</span>
+          <span class="mi">No Shortcuts</span><span class="md">&#9670;</span>
+          <span class="mi">No Compromises</span><span class="md">&#9670;</span>
+          <span class="mi">Pure Elite Intention</span><span class="md">&#9670;</span>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- if feature != blank and feature.products_count > 0 -%}
+  <section class="ccl-shop">
+    <div class="ccl-ornament"><span></span><i></i><span></span></div>
+    <span class="ccl-label">{{ section.settings.shop_label }}</span>
+    <h2 class="ccl-h2">{{ section.settings.shop_heading }}</h2>
+    <div class="page-width">
+      <div class="product-grid product-grid--club ccl-shop__grid">
+        {%- for product in feature.products limit: section.settings.product_count -%}
+          {%- render 'product-card', product: product, show_vendor: false, allow_club: true -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <a class="ccl-btn ccl-btn--ghost" href="{{ feature.url }}"><span>View all</span></a>
+  </section>
+  {%- endif -%}
+
+  <section class="ccl-manifesto">
+    <div class="ccl-ornament"><span></span><i></i><span></span></div>
+    <span class="ccl-label">The Philosophy</span>
+    <p class="ccl-manifesto__quote">
+      &ldquo;We build garments the way you should build anything worth having &mdash;
+      with <em>pure, elite intention.</em>&rdquo;
+    </p>
+    <p class="ccl-manifesto__body">
+      Premium cottons. Heavyweight fabrics. Garments built to last.
+      Thick, ultra-soft tees and hard-wearing denim &mdash; no shortcuts,
+      no compromises. For those who cultivate culture, not just consume it.
+    </p>
+  </section>
+
+  <div class="ccl-pillars">
+    <a class="ccl-pillar" href="/collections/the-uniform">
+      <span class="ccl-pillar__num">01</span>
+      <h3 class="ccl-pillar__title">The Uniform</h3>
+      <p class="ccl-pillar__body">Foundational pieces in continuous stock. The core wardrobe that never disappears &mdash; built to anchor everything else you own.</p>
+    </a>
+    <a class="ccl-pillar" href="/collections/core">
+      <span class="ccl-pillar__num">02</span>
+      <h3 class="ccl-pillar__title">Core</h3>
+      <p class="ccl-pillar__body">The full range, always in stock. The pieces that define the club &mdash; no countdowns, no misses. Here when you're ready.</p>
+    </a>
+    <a class="ccl-pillar" href="/collections/collabs">
+      <span class="ccl-pillar__num">03</span>
+      <h3 class="ccl-pillar__title">Collabs</h3>
+      <p class="ccl-pillar__body">Limited team-ups with the brands and artists we rate. Here for the season, then retired for good.</p>
+    </a>
+  </div>
+
+  <section class="ccl-closing">
+    <img class="ccl-closing__mark" src="{{ 'cc-signature-cream.png' | asset_url }}" alt="" aria-hidden="true" loading="lazy" width="1000" height="708">
+    <h2 class="ccl-closing__title">Are You a<br><em>Cultivator?</em></h2>
+    <p class="ccl-closing__sub">Small runs. Unlimited intention.</p>
+    <a class="ccl-btn" href="/collections/the-cultivators-club"><span>Shop the Collection</span></a>
+    <p class="ccl-wrc">Also from the grower behind the Club &mdash; <a href="/collections/merch">WildRoot Cultivars</a></p>
+  </section>
+
+  {%- if section.settings.contact_endpoint != blank -%}
+  <section class="ccl-contact" id="contact">
+    <div class="ccl-ornament"><span></span><i></i><span></span></div>
+    <span class="ccl-label">Get in Touch</span>
+    <h2 class="ccl-h2">Say <em>Hello</em></h2>
+    <p class="ccl-contact__sub">Questions, collabs, or just want to talk cultivation? Drop us a line and we'll get back to you.</p>
+    <form class="ccl-contact__form" id="cclContact" novalidate>
+      <div class="ccl-contact__row">
+        <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
+        <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email">
+      </div>
+      <textarea name="message" placeholder="Your message" required aria-label="Message"></textarea>
+      <input type="text" name="website" class="ccl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="ccl-btn" type="submit"><span>Send Message</span></button>
+    </form>
+    <p class="ccl-contact__msg" id="cclContactMsg" role="status"></p>
+  </section>
+  <script>
+  (function () {
+    var form = document.getElementById('cclContact');
+    if (!form) return;
+    var ENDPOINT = {{ section.settings.contact_endpoint | json }};
+    var KEY = {{ section.settings.contact_key | default: '' | json }};
+    var msg = document.getElementById('cclContactMsg');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = { name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim(), website: form.website.value, source: 'shopify-home' };
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { msg.textContent = 'Please enter a valid email.'; return; }
+      if (d.message.length < 2) { msg.textContent = 'Please enter a message.'; return; }
+      msg.textContent = 'Sending…';
+      var headers = { 'Content-Type': 'application/json' };
+      if (KEY) { headers['apikey'] = KEY; headers['Authorization'] = 'Bearer ' + KEY; }
+      fetch(ENDPOINT, { method: 'POST', headers: headers, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          if (!res.ok || res.j.ok === false) { msg.textContent = res.j.error || 'Something went wrong. Please try again.'; return; }
+          msg.textContent = "Message sent. We'll be in touch.";
+          form.reset();
+        })
+        .catch(function () { msg.textContent = 'Something went wrong. Please try again.'; });
+    });
+  })();
+  </script>
+  {%- endif -%}
+
+</div>
+
+<style>
+  .ccl { --black:#080808; --cream:#ede8dc; --cream-warm:#d9d0be; --cream-muted:#a89f8c; --gold:#b8a882;
+         background:var(--black); color:var(--cream); font-family:'Montserrat',sans-serif; font-weight:300; overflow-x:hidden; }
+  .ccl em { font-style:italic; color:var(--cream-warm); }
+
+  /* Hero: fills the screen below the 76px sticky header */
+  .ccl-hero { position:relative; min-height:calc(100vh - 76px); min-height:calc(100svh - 76px);
+              display:flex; flex-direction:column; align-items:center; justify-content:center;
+              overflow:hidden; text-align:center; padding:48px 0 96px; }
+  .ccl-hero__video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+                     filter:grayscale(100%) contrast(1.1) brightness(0.45); }
+  .ccl-hero__overlay { position:absolute; inset:0;
+    background: radial-gradient(ellipse at center, rgba(8,8,8,0.35) 0%, rgba(8,8,8,0.72) 100%),
+                linear-gradient(to bottom, rgba(8,8,8,0.55) 0%, transparent 25%, transparent 75%, rgba(8,8,8,0.8) 100%); }
+  .ccl-hero__content { position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; padding:0 2rem; }
+  .ccl-hero__eyebrow { font-size:0.55rem; letter-spacing:0.55em; text-transform:uppercase; color:var(--gold);
+                       margin:0 0 2.4rem; opacity:0; animation:cclUp 1s ease .2s forwards; }
+  .ccl-hero__mono, .ccl-hero__wordmark, .ccl-closing__mark {
+    filter:invert(1) hue-rotate(180deg) brightness(8) saturate(0.7); mix-blend-mode:screen; height:auto; }
+  .ccl-hero__mono { width:clamp(90px,14vw,160px); margin-bottom:2rem; opacity:0; animation:cclUp 1.1s ease .45s forwards; }
+  .ccl-hero__signature { position:relative; display:flex; justify-content:center; }
+  .ccl-hero__signature::before { content:""; position:absolute; left:50%; top:52%; transform:translate(-50%,-50%);
+    width:130%; height:168%; filter:blur(16px); pointer-events:none;
+    background:radial-gradient(ellipse at center, rgba(8,8,8,.55) 0%, rgba(8,8,8,.38) 42%, rgba(8,8,8,.13) 66%, transparent 80%); }
+  .ccl-hero__wordmark { position:relative; width:clamp(240px,40vw,500px); opacity:0; animation:cclUp 1.1s ease .65s forwards; }
+  .ccl-hero__rule { width:1px; height:56px; background:linear-gradient(to bottom,transparent,var(--gold),transparent);
+                    margin:2.6rem 0 2.4rem; opacity:0; animation:cclUp 1s ease .9s forwards; }
+  .ccl-hero__tagline { font-size:0.62rem; letter-spacing:0.38em; text-transform:uppercase; color:var(--cream-warm);
+                       line-height:2.5; margin:0 0 3rem; opacity:0; animation:cclUp 1s ease 1.05s forwards; }
+  .ccl-hero .ccl-btn { opacity:0; animation:cclUp 1s ease 1.2s forwards; }
+
+  /* Button: cream fill, black wipe on hover */
+  .ccl-btn { display:inline-block; position:relative; overflow:hidden; padding:1.1rem 3.4rem; border:none; cursor:pointer;
+             font-family:'Montserrat',sans-serif; font-size:0.62rem; font-weight:500; letter-spacing:0.42em; text-transform:uppercase;
+             color:var(--black); background:var(--cream); text-decoration:none; transition:color .5s ease; min-height:44px; }
+  .ccl-btn::before { content:''; position:absolute; inset:0; background:var(--black); transform:translateX(-101%);
+                     transition:transform .52s cubic-bezier(.76,0,.24,1); }
+  .ccl-btn::after { content:''; position:absolute; inset:0; border:1px solid rgba(237,232,220,.5); transform:scale(1.06); opacity:0; transition:opacity .4s, transform .4s; }
+  .ccl-btn:hover { color:var(--cream); }
+  .ccl-btn:hover::before { transform:translateX(0); }
+  .ccl-btn:hover::after { opacity:1; transform:scale(1); }
+  .ccl-btn span { position:relative; z-index:1; }
+  .ccl-btn--ghost { background:transparent; color:var(--cream-muted); border:1px solid rgba(184,168,130,.3); }
+  .ccl-btn--ghost::before { background:var(--cream); }
+  .ccl-btn--ghost:hover { color:var(--black); }
+
+  .ccl-marquee { position:absolute; bottom:0; left:0; right:0; overflow:hidden; padding:1.3rem 0; border-top:1px solid rgba(184,168,130,.14); }
+  .ccl-marquee__track { display:flex; white-space:nowrap; width:max-content; animation:cclMarquee 30s linear infinite; }
+  .ccl-marquee .mi { font-size:0.5rem; letter-spacing:0.45em; text-transform:uppercase; color:var(--gold); opacity:.55; padding:0 2.6rem; }
+  .ccl-marquee .md { color:var(--gold); opacity:.25; padding:0 .8rem; font-size:.4rem; }
+
+  /* Shared headings */
+  .ccl-ornament { display:flex; align-items:center; justify-content:center; gap:1.4rem; width:180px; margin:0 auto 2.6rem; }
+  .ccl-ornament span { flex:1; height:1px; background:linear-gradient(to right,transparent,rgba(184,168,130,.45)); }
+  .ccl-ornament span:last-child { background:linear-gradient(to left,transparent,rgba(184,168,130,.45)); }
+  .ccl-ornament i { width:5px; height:5px; background:var(--gold); opacity:.55; transform:rotate(45deg); }
+  .ccl-label { display:block; font-size:0.55rem; letter-spacing:0.55em; text-transform:uppercase; color:var(--gold); opacity:.7; margin-bottom:2rem; }
+  .ccl-h2 { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:clamp(2.1rem,5vw,3.4rem);
+            line-height:1.1; color:var(--cream); margin:0 0 2.6rem; text-transform:none; letter-spacing:0.01em; }
+
+  .ccl-shop { padding:7rem 0 6rem; text-align:center; }
+  .ccl-shop__grid { text-align:left; margin-bottom:3.4rem; }
+
+  .ccl-manifesto { padding:10rem 2rem; max-width:860px; margin:0 auto; text-align:center; border-top:1px solid rgba(184,168,130,.1); }
+  .ccl-manifesto__quote { font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:clamp(1.8rem,3.8vw,3rem);
+                          line-height:1.5; color:var(--cream); margin:0; }
+  .ccl-manifesto__body { margin:3rem auto 0; font-size:0.72rem; line-height:2.4; letter-spacing:0.1em; color:var(--cream-muted); max-width:520px; }
+
+  .ccl-pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(184,168,130,.1);
+                 border-top:1px solid rgba(184,168,130,.1); border-bottom:1px solid rgba(184,168,130,.1); }
+  .ccl-pillar { background:var(--black); padding:5rem 3.2rem; display:flex; flex-direction:column; gap:1.4rem; text-decoration:none; transition:background .4s; }
+  .ccl-pillar:hover { background:#100f0d; }
+  .ccl-pillar:hover .ccl-pillar__title { color:var(--gold); }
+  .ccl-pillar__num { font-family:'Cormorant Garamond',Georgia,serif; font-size:0.7rem; letter-spacing:.35em; color:var(--gold); opacity:.55; }
+  .ccl-pillar__title { font-family:'Cormorant Garamond',Georgia,serif; font-size:1.75rem; font-weight:400; color:var(--cream);
+                       line-height:1.15; margin:0; text-transform:none; letter-spacing:0; transition:color .3s; }
+  .ccl-pillar__body { font-size:0.68rem; line-height:2.2; letter-spacing:.08em; color:var(--cream-muted); margin:0; }
+
+  .ccl-closing { padding:12rem 2rem 9rem; text-align:center; position:relative; overflow:hidden; }
+  .ccl-closing::before { content:''; position:absolute; top:0; left:50%; width:1px; height:6rem;
+                         background:linear-gradient(to bottom,transparent,rgba(184,168,130,.4)); }
+  .ccl-closing__mark { position:absolute; top:42%; left:50%; transform:translate(-50%,-50%); width:clamp(300px,55vw,700px);
+                       opacity:.06; pointer-events:none; filter:invert(1) hue-rotate(180deg) brightness(8) saturate(0); }
+  .ccl-closing__title { position:relative; font-family:'Cormorant Garamond',Georgia,serif; font-weight:300;
+                        font-size:clamp(2.8rem,6.5vw,5.5rem); line-height:1.05; color:var(--cream); margin:0 0 2.4rem; text-transform:none; }
+  .ccl-closing__sub { position:relative; font-size:0.6rem; letter-spacing:.42em; text-transform:uppercase; color:var(--cream-muted); opacity:.7; margin:0 0 3.4rem; }
+  .ccl-wrc { position:relative; margin:5rem 0 0; font-size:0.58rem; letter-spacing:.24em; text-transform:uppercase; color:var(--cream-muted); opacity:.75; line-height:2.2; }
+  .ccl-wrc a { color:var(--cream); border-bottom:1px solid rgba(184,168,130,.35); padding-bottom:3px; text-decoration:none; }
+
+  .ccl-contact { padding:9rem 2rem; text-align:center; border-top:1px solid rgba(184,168,130,.1); }
+  .ccl-contact .ccl-h2 { margin-bottom:1.4rem; }
+  .ccl-contact__sub { font-size:0.7rem; line-height:2.3; letter-spacing:.1em; color:var(--cream-muted); max-width:480px; margin:0 auto 2.6rem; }
+  .ccl-contact__form { max-width:520px; margin:0 auto; display:flex; flex-direction:column; gap:.7rem; }
+  .ccl-contact__row { display:flex; gap:.7rem; }
+  .ccl-contact__form input, .ccl-contact__form textarea { width:100%; background:transparent; border:1px solid rgba(184,168,130,.3);
+    color:var(--cream); padding:.85rem 1rem; font-family:'Montserrat',sans-serif; font-size:16px; letter-spacing:.02em; border-radius:2px; }
+  .ccl-contact__form textarea { resize:vertical; min-height:110px; line-height:1.7; }
+  .ccl-contact__form input:focus, .ccl-contact__form textarea:focus { outline:none; border-color:var(--gold); }
+  .ccl-contact__form input::placeholder, .ccl-contact__form textarea::placeholder { color:var(--cream-muted); opacity:.55; }
+  .ccl-contact__form button { align-self:center; margin-top:.6rem; }
+  .ccl-hp { position:absolute !important; left:-9999px !important; width:1px !important; height:1px !important; opacity:0 !important; }
+  .ccl-contact__msg { margin-top:1.3rem; min-height:1em; font-size:.58rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); }
+
+  @keyframes cclUp { from { opacity:0; transform:translateY(22px); } to { opacity:1; transform:none; } }
+  @keyframes cclMarquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ccl [class*="ccl-hero__"], .ccl-hero .ccl-btn { animation:none !important; opacity:1 !important; }
+    .ccl-marquee__track { animation:none; }
+  }
+
+  @media (max-width: 800px) {
+    .ccl-hero { padding:36px 0 88px; }
+    .ccl-hero__eyebrow { margin-bottom:1.8rem; }
+    .ccl-hero__mono { margin-bottom:1.4rem; }
+    .ccl-hero__rule { height:40px; margin:1.8rem 0 1.6rem; }
+    .ccl-hero__tagline { margin-bottom:2.2rem; }
+    .ccl-shop { padding:4.5rem 0 4rem; }
+    .ccl-manifesto { padding:6rem 1.6rem; }
+    .ccl-pillars { grid-template-columns:1fr; }
+    .ccl-pillar { padding:3.2rem 1.8rem; }
+    .ccl-closing { padding:7rem 1.6rem 6rem; }
+    .ccl-contact { padding:6rem 1.6rem; }
+    .ccl-contact__row { flex-direction:column; }
+    .ccl-btn { padding:1.1rem 2.6rem; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Club landing",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Hero eyebrow", "default": "We Cultivate Culture" },
+    { "type": "text", "id": "video_url", "label": "Hero video URL (MP4)" },
+    { "type": "collection", "id": "collection", "label": "Featured collection" },
+    { "type": "range", "id": "product_count", "label": "Products shown", "min": 2, "max": 12, "step": 2, "default": 8 },
+    { "type": "text", "id": "shop_label", "label": "Shop label", "default": "The Range" },
+    { "type": "text", "id": "shop_heading", "label": "Shop heading", "default": "Core" },
+    { "type": "text", "id": "contact_endpoint", "label": "Contact form endpoint", "info": "Supabase contact-form function. Clear to hide the contact form." },
+    { "type": "text", "id": "contact_key", "label": "Contact form publishable key" }
+  ],
+  "presets": [{ "name": "Club landing" }]
+}
+{% endschema %}

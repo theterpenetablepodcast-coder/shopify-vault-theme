@@ -12,9 +12,8 @@
       break
     endif
   endfor
-  if product.vendor contains 'Cultivat'
-    assign is_club_product = true
-  endif
+  # Dec 2026: the whole store is the Club
+  assign is_club_product = true
 -%}
 {%- if product.tags contains 'past drop' or product.tags contains 'past-drop' -%}
   {%- assign is_past_drop = true -%}
