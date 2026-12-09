@@ -23,10 +23,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
 
-  {%- if settings.favicon != blank -%}
-    {%- comment -%} No type attribute: the source may be png or webp {%- endcomment -%}
-    <link rel="icon" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
-  {%- endif -%}
+  {%- comment -%} Club monogram icon (cream on black) for tabs and home screens. {%- endcomment -%}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ 'cc-favicon-32.png' | asset_url }}">
+  <link rel="apple-touch-icon" href="{{ 'cc-icon-180.png' | asset_url }}">
+  <meta name="theme-color" content="#0B0B0A">
 
   {%- comment -%}
     The Wild Vault is its own storefront. WildRoot Cultivars is a separate
