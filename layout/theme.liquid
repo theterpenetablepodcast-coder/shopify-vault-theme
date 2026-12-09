@@ -55,7 +55,7 @@
   {%- endcomment -%}
   {%- assign meta_description = page_description
       | default: shop.description
-      | default: 'Australian owned streetwear, accessories and grow gear. Clothing made to order, nothing overstocked, built with the community around it.' -%}
+      | default: 'Australian streetwear for growers. Heavyweight hoodies, tees and headwear, made to order and shipped Australia-wide.' -%}
   <meta name="description" content="{{ meta_description | escape }}">
 
   <!-- Canonical URL -->
@@ -312,13 +312,16 @@
     <!-- ── MOBILE NAV (club) ── -->
     <nav class="mobile-nav mobile-nav--club" id="mobile-nav" aria-label="Mobile navigation">
       <ul class="mobile-nav__list">
-        <li><a class="mobile-nav__link" href="https://thecultivatorsclub.store/" target="_blank" rel="noopener">The Club</a></li>
+        <li><a class="mobile-nav__link" href="{{ routes.root_url }}">Home</a></li>
         <li><a class="mobile-nav__link" href="/collections/core">The Core</a></li>
         <li><a class="mobile-nav__link" href="/collections/the-uniform">The Uniform</a></li>
         <li><a class="mobile-nav__link" href="/collections/collabs">Collabs</a></li>
         <li><a class="mobile-nav__link" href="/collections/club-accessories">Accessories</a></li>
         <li><a class="mobile-nav__link" href="/collections/the-cultivators-club">Shop All</a></li>
-        <li><a class="mobile-nav__link" href="{{ routes.root_url }}">The Wild Vault</a></li>
+        <li><a class="mobile-nav__link" href="/collections/merch">WRC</a></li>
+        {%- if shop.customer_accounts_enabled -%}
+          <li><a class="mobile-nav__link" href="{{ routes.account_url }}">{% if customer %}My Account{% else %}Sign In{% endif %}</a></li>
+        {%- endif -%}
       </ul>
     </nav>
   {%- else -%}
@@ -354,39 +357,7 @@
   <!-- ── FOOTER ── -->
   {% section 'footer' %}
 
-  <!-- ── VAULT RADIO ── -->
-  {%- if settings.music_url != blank -%}
-  <div id="vault-radio"
-       class="vault-radio"
-       aria-label="Vault Radio music player"
-       data-yt="{{ settings.music_url | escape }}">
-    <div class="vault-radio__eq" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="vault-radio__info">
-      <span class="vault-radio__label">VAULT RADIO</span>
-      <span class="vault-radio__track" id="vr-track">{{ settings.music_title | default: 'TRAP INSTRUMENTAL' | upcase }}</span>
-    </div>
-    <div class="vault-radio__controls">
-      <button type="button" id="vr-play" class="vault-radio__btn" aria-label="Play">
-        <svg class="vr-icon-play" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="5 3 19 12 5 21"/></svg>
-        <svg class="vr-icon-pause" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-      </button>
-      <button type="button" id="vr-mute" class="vault-radio__btn" aria-label="Mute">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-          <path class="vr-vol-lines" d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-  <!-- Hidden YouTube player — 1×1px in corner, no opacity (opacity:0 blocks Chrome media) -->
-  <div id="vr-yt-container"
-       style="position:fixed;bottom:0;right:0;width:1px;height:1px;overflow:hidden;pointer-events:none;z-index:-1;"
-       aria-hidden="true">
-    <div id="vr-yt-player"></div>
-  </div>
-  {%- endif -%}
+  {%- comment -%} Vault Radio retired with The Wild Vault (Dec 2026). {%- endcomment -%}
 
   <!-- ── BACK TO TOP ── -->
   <button id="back-to-top" class="back-to-top" aria-label="Back to top" style="display:none">

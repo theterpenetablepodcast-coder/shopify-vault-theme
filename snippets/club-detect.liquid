@@ -16,24 +16,9 @@
   (written without tag delimiters — Liquid tokenises block tags inside a
   comment, and a bare `if` here would read as unclosed.)
 {%- endcomment -%}
-{%- capture club_handles -%}{%- render 'club-handles' -%}{%- endcapture -%}
-{%- assign club_list = club_handles | strip | split: ',' -%}
-{%- assign detected = false -%}
-
-{%- if template.name == 'collection' -%}
-  {%- if club_list contains collection.handle or collection.handle contains 'cultivator' -%}
-    {%- assign detected = true -%}
-  {%- endif -%}
-{%- elsif template.name == 'product' -%}
-  {%- for col in product.collections -%}
-    {%- if club_list contains col.handle or col.handle contains 'cultivator' -%}
-      {%- assign detected = true -%}
-      {%- break -%}
-    {%- endif -%}
-  {%- endfor -%}
-  {%- if product.vendor contains 'Cultivat' -%}
-    {%- assign detected = true -%}
-  {%- endif -%}
-{%- endif -%}
-
-{%- if detected -%}true{%- endif -%}
+{%- comment -%}
+  Dec 2026: The Cultivators Club is the whole store now (thecultivatorsclub.store).
+  Every page is a Club page; WRC lives in one small corner (/collections/merch)
+  styled the same way. The old per-collection detection is in git history.
+{%- endcomment -%}
+true

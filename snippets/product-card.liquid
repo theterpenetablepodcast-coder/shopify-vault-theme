@@ -24,7 +24,9 @@
   {%- endif -%}
 {%- endfor -%}
 
-{%- unless card_is_club and allow_club != true -%}
+{%- comment -%} Dec 2026: whole store is the Club, so every card renders. {%- endcomment -%}
+{%- assign allow_club = true -%}
+{%- unless false -%}
 
 {%- liquid
   assign product_url = product.url | within: collection

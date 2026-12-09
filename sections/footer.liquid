@@ -18,7 +18,7 @@
       <!-- Brand column -->
       <div class="footer-brand">
         {%- if footer_is_club -%}
-          <a href="{{ routes.root_url }}collections/the-cultivators-club"
+          <a href="{{ routes.root_url }}"
              class="cg-footer__brand"
              aria-label="The Cultivators Club">
             <img src="{{ 'cc-monogram-cream.png' | asset_url }}"
@@ -30,7 +30,7 @@
           </a>
 
           <p class="footer-brand__tagline">
-            {{ section.settings.club_about | default: 'A closed line for the people who cultivate the culture. Made in small numbers, built to outlast the trend, members only.' }}
+            {{ section.settings.club_about | default: 'For the people who cultivate the culture. Made in small numbers, built to outlast the trend.' }}
           </p>
         {%- else -%}
           <a href="{{ routes.root_url }}" class="vault-logo" aria-label="{{ shop.name }}">
@@ -212,7 +212,6 @@
       <p class="footer-legal">
         {%- if footer_is_club -%}
           &copy; {{ 'now' | date: '%Y' }} The Cultivators Club.
-          &#32;&bull;&nbsp;<a href="{{ routes.root_url }}">The Wild Vault</a>
         {%- else -%}
           &copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.
         {%- endif -%}

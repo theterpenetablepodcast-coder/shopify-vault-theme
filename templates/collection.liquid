@@ -6,7 +6,7 @@
   and the old URL would render an empty category page. Send visitors on
   ourselves until the collections are removed in admin.
 {%- endcomment -%}
-{%- assign retired_handles = 'secured,the-drops' | split: ',' -%}
+{%- assign retired_handles = 'secured,the-drops,genetics,accessories-grow-gear,the-roots,the-movement,the-wrc-signature,the-kit-and-carry' | split: ',' -%}
 {%- comment -%}
   Where each retired handle sends people. The Drops was replaced by Core when
   the Club moved off the drop model, so its traffic belongs there rather than
@@ -15,6 +15,17 @@
 {%- assign retired_target = '/collections' -%}
 {%- if collection.handle == 'the-drops' -%}
   {%- assign retired_target = '/collections/core' -%}
+{%- endif -%}
+{%- comment -%}
+  Dec 2026: the Club became the whole store. The WRC ranges folded into one
+  small WRC corner (merch); grow and dab gear and genetics are gone.
+{%- endcomment -%}
+{%- assign wrc_ranges = 'the-roots,the-movement,the-wrc-signature,the-kit-and-carry' | split: ',' -%}
+{%- if wrc_ranges contains collection.handle -%}
+  {%- assign retired_target = '/collections/merch' -%}
+{%- endif -%}
+{%- if collection.handle == 'genetics' or collection.handle == 'accessories-grow-gear' -%}
+  {%- assign retired_target = '/' -%}
 {%- endif -%}
 {%- if retired_handles contains collection.handle -%}
   <meta http-equiv="refresh" content="0; url={{ retired_target }}">
@@ -130,9 +141,8 @@
   The sub-range flags below stay explicit — each one is a specific page, and
   the hub is whatever's left over once they're excluded.
 {%- endcomment -%}
-{%- if club_list contains collection.handle or collection.handle contains 'cultivator' -%}
-  {%- assign is_club = true -%}
-{%- endif -%}
+{%- comment -%} Dec 2026: every collection is a Club page now. {%- endcomment -%}
+{%- assign is_club = true -%}
 {%- if collection.handle == 'the-uniform' -%}
   {%- assign is_uniform = true -%}
 {%- endif -%}
@@ -145,14 +155,11 @@
 {%- if collection.handle == 'club-accessories' -%}
   {%- assign is_accessories = true -%}
 {%- endif -%}
-{%- if is_club and is_uniform == false and is_core == false and is_collabs == false and is_accessories == false -%}
+{%- if collection.handle contains 'cultivator' -%}
   {%- assign is_hub = true -%}
 {%- endif -%}
 
 {%- comment -%} ── WRC Clothing flags ── {%- endcomment -%}
-{%- if collection.handle == 'merch' -%}
-  {%- assign is_wrc = true -%}
-{%- endif -%}
 {%- if collection.handle == 'the-roots' -%}
   {%- assign is_wrc   = true -%}
   {%- assign is_roots = true -%}
@@ -242,7 +249,7 @@
             border-bottom:1px solid {% if is_club %}rgba(184,168,130,0.12){% else %}var(--clr-border){% endif %};text-align:center;">
   <div class="page-width">
     {%- if is_club -%}
-      <p style="font-family:'Montserrat',sans-serif;font-size:0.48rem;font-weight:500;letter-spacing:0.42em;color:#A89F8C;text-transform:uppercase;margin:0 0 16px;opacity:0.8;justify-content:center;display:flex;">The Cultivators Club</p>
+      <p style="font-family:'Montserrat',sans-serif;font-size:0.48rem;font-weight:500;letter-spacing:0.42em;color:#A89F8C;text-transform:uppercase;margin:0 0 16px;opacity:0.8;justify-content:center;display:flex;">{% if collection.handle == 'merch' %}WildRoot Cultivars{% else %}The Cultivators Club{% endif %}</p>
     {%- elsif show_title -%}
       <p class="section-eyebrow">{% if is_wrc and is_wrc_hub == false %}CLOTHING{% else %}SHOP{% endif %}</p>
     {%- endif -%}
@@ -278,494 +285,7 @@
 </div>
 
 
-<!-- ============================================================
-     CULTIVATORS CLUB GATE — premium botanical access screen
-============================================================ -->
-{%- if is_club -%}
-<div id="vault-gate">
-
-  <!-- Soft dark overlay -->
-  <div id="vault-gate__bg"></div>
-
-  <div id="vault-gate__panel">
-
-    <!-- Eyebrow mark -->
-    <p class="cg-gate__eyebrow">THE CULTIVATORS CLUB</p>
-
-    <!-- Club monogram (reveals on unlock) -->
-    <div id="gate-botanical" aria-hidden="true">
-      <img src="{{ 'cc-monogram-cream.png' | asset_url }}" alt="" class="cg-monogram" width="500" height="500">
-    </div>
-
-    <!-- Headline -->
-    <div class="cg-gate__headline-wrap">
-      <h1 class="cg-gate__title">The Cultivators<br><em>Club</em></h1>
-      <div class="cg-gate__rule" aria-hidden="true"></div>
-      <p class="cg-gate__sub">Members Only</p>
-    </div>
-
-    <!-- Status line -->
-    <p id="gate-status" class="cg-gate__status">Enter your name to unlock the Club</p>
-
-    <!-- Name entry -->
-    <div id="gate-password-wrap" class="cg-gate__form">
-      <div class="cg-gate__input-wrap">
-        <input type="text"
-               id="gate-password-input"
-               placeholder="Your name"
-               maxlength="64"
-               autocomplete="off"
-               spellcheck="false"
-               aria-label="Enter your name to access the Cultivators Club">
-      </div>
-      <p id="gate-input-error" aria-live="polite"></p>
-    </div>
-
-    <button id="gate-btn" onclick="crackTheVault()">Enter</button>
-
-    <div id="gate-hint">
-      <span>A private community of growers &amp; cultivators</span>
-    </div>
-
-  </div>
-</div>
-
-<style>
-/* ── Cultivators Club Gate — Premium Botanical ── */
-
-/* CSS custom properties scoped to gate */
-#vault-gate {
-  --cg-cream:    #EDE8DC;
-  --cg-taupe:    #B8A882;
-  --cg-dust:     #A89F8C;
-  --cg-dark:     #080808;
-  --cg-serif:    'Cormorant Garamond', Georgia, serif;
-  --cg-sans:     'Montserrat', sans-serif;
-
-  position: fixed;
-  inset: 0;
-  z-index: 4000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-y: auto;
-}
-
-#vault-gate__bg {
-  position: fixed;
-  inset: 0;
-  background: rgba(8, 8, 8, 0.97);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-#vault-gate__panel {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0;
-  padding: 48px 32px 56px;
-  width: 100%;
-  max-width: 460px;
-  margin: auto;
-}
-
-/* Eyebrow */
-.cg-gate__eyebrow {
-  font-family: var(--cg-sans);
-  font-size: 0.5rem;
-  font-weight: 500;
-  letter-spacing: 0.45em;
-  color: var(--cg-taupe);
-  text-transform: uppercase;
-  margin: 0 0 36px;
-  opacity: 0.8;
-}
-
-/* Botanical illustration */
-#gate-botanical {
-  width: 132px;
-  height: 132px;
-  margin-bottom: 30px;
-  opacity: 0;
-  transform: scale(0.94);
-  animation: cgMonogramIn 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) 0.15s forwards;
-}
-
-.cg-monogram {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  transition: filter 0.9s ease, transform 0.9s ease;
-}
-
-@keyframes cgMonogramIn {
-  from { opacity: 0; transform: scale(0.94); }
-  to   { opacity: 0.92; transform: scale(1); }
-}
-
-/* On unlock the mark warms and settles rather than animating stroke by stroke */
-#gate-botanical.blooming .cg-monogram {
-  filter: drop-shadow(0 0 18px rgba(237, 232, 220, 0.45));
-  transform: scale(1.04);
-}
-
-@media (max-width: 600px) {
-  #gate-botanical { width: 104px; height: 104px; margin-bottom: 24px; }
-}
-
-/* Gate headline */
-.cg-gate__headline-wrap {
-  margin-bottom: 32px;
-}
-
-.cg-gate__title {
-  font-family: var(--cg-serif);
-  font-weight: 300;
-  font-size: clamp(2.6rem, 6vw, 3.6rem);
-  color: var(--cg-cream);
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-  margin: 0 0 18px;
-}
-
-.cg-gate__title em {
-  font-style: italic;
-  font-weight: 300;
-}
-
-.cg-gate__rule {
-  width: 48px;
-  height: 1px;
-  background: var(--cg-taupe);
-  margin: 0 auto 16px;
-  opacity: 0.5;
-}
-
-.cg-gate__sub {
-  font-family: var(--cg-sans);
-  font-size: 0.55rem;
-  font-weight: 400;
-  letter-spacing: 0.32em;
-  color: var(--cg-dust);
-  text-transform: uppercase;
-  margin: 0;
-}
-
-/* Status line */
-.cg-gate__status {
-  font-family: var(--cg-sans);
-  font-size: 0.5rem;
-  font-weight: 300;
-  letter-spacing: 0.22em;
-  color: var(--cg-dust);
-  text-transform: uppercase;
-  min-height: 1em;
-  margin: 0 0 24px;
-  transition: color 0.4s;
-}
-
-.cg-gate__status.active {
-  color: var(--cg-cream);
-}
-
-/* Input form */
-.cg-gate__form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  max-width: 280px;
-  margin-bottom: 28px;
-}
-
-.cg-gate__input-wrap {
-  width: 100%;
-  border-bottom: 1px solid rgba(184, 168, 130, 0.4);
-  transition: border-color 0.3s;
-}
-
-.cg-gate__input-wrap:focus-within {
-  border-color: rgba(237, 232, 220, 0.7);
-}
-
-#gate-password-input {
-  width: 100%;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: var(--cg-cream);
-  font-family: var(--cg-serif);
-  font-weight: 300;
-  font-size: 1.1rem;
-  letter-spacing: 0.12em;
-  text-align: center;
-  padding: 10px 0 12px;
-  caret-color: var(--cg-cream);
-}
-
-#gate-password-input::placeholder {
-  color: rgba(184, 168, 130, 0.45);
-  font-style: italic;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
-}
-
-#gate-password-input.denied {
-  animation: cgShake 0.4s ease;
-  color: #c8876a;
-}
-
-@keyframes cgShake {
-  0%, 100% { transform: translateX(0); }
-  20%       { transform: translateX(-5px); }
-  40%       { transform: translateX(5px); }
-  60%       { transform: translateX(-3px); }
-  80%       { transform: translateX(3px); }
-}
-
-#gate-input-error {
-  font-family: var(--cg-sans);
-  font-size: 0.48rem;
-  color: #c8876a;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  min-height: 1em;
-}
-
-/* Enter button */
-#gate-btn {
-  font-family: var(--cg-serif);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1rem;
-  letter-spacing: 0.12em;
-  color: var(--cg-dark);
-  background: var(--cg-cream);
-  border: none;
-  padding: 14px 52px;
-  border-radius: 1px;
-  cursor: pointer;
-  transition: background 0.25s, transform 0.2s, opacity 0.2s;
-  margin-bottom: 40px;
-}
-
-#gate-btn:hover {
-  background: #f5f0e8;
-  transform: translateY(-1px);
-}
-
-#gate-btn:disabled {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-/* Gate footnote */
-#gate-hint {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  font-family: var(--cg-sans);
-  font-size: 0.48rem;
-  font-weight: 300;
-  color: var(--cg-dust);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  text-align: center;
-  max-width: 320px;
-  line-height: 1.8;
-  opacity: 0.65;
-  margin-bottom: 12px;
-}
-
-/* Gate exit animation */
-#vault-gate.unlocking {
-  pointer-events: none;
-}
-
-#vault-gate.unlocking #vault-gate__bg {
-  animation: cgFade 1s 0.6s ease-out forwards;
-}
-
-#vault-gate.unlocking #vault-gate__panel {
-  animation: cgSlideUp 0.9s 0.5s ease-out forwards;
-}
-
-@keyframes cgFade    { to { opacity: 0; } }
-@keyframes cgSlideUp { to { opacity: 0; transform: translateY(-20px); } }
-
-/* ── Mobile gate ── */
-@media (max-width: 600px) {
-  #vault-gate__panel {
-    padding: 40px 24px 52px;
-    min-height: 100svh;
-    justify-content: center;
-  }
-
-  .cg-gate__title {
-    font-size: 2.4rem;
-  }
-
-  #gate-botanical {
-    width: 108px;
-    height: 108px;
-    margin-bottom: 26px;
-  }
-
-  .cg-gate__form {
-    max-width: 100%;
-  }
-
-  #gate-btn {
-    width: 100%;
-  }
-}
-</style>
-
-<script>
-(function () {
-  /* ── Auth storage key ───────────────────────────────────────── */
-  var AUTH_KEY = 'wrc_club_auth_v1';
-
-  /* ── Password check ─────────────────────────────────────────
-     Stored as btoa('CULTIVATE') so plaintext is not in source.
-     To change the password: replace PASS_HASH with btoa(NEW_PASSWORD)
-  ──────────────────────────────────────────────────────────── */
-  var PASS_HASH = 'Q1VMVElWQVRF';   /* = btoa('CULTIVATE') */
-
-  /* ── Skip gate if already authenticated ─────────────────── */
-  (function checkAuth() {
-    try {
-      if (localStorage.getItem(AUTH_KEY) === '1') {
-        var gate = document.getElementById('vault-gate');
-        if (gate) gate.style.display = 'none';
-      }
-    } catch(e) {}
-  })();
-
-  /* ── Unlock animation — botanical bloom ─────────────────── */
-  function playUnlockAnimation() {
-    var btn      = document.getElementById('gate-btn');
-    var status   = document.getElementById('gate-status');
-    var gate     = document.getElementById('vault-gate');
-    var botanical= document.getElementById('gate-botanical');
-    var pwWrap   = document.getElementById('gate-password-wrap');
-    var hint     = document.getElementById('gate-hint');
-    var headline = document.querySelector('.cg-gate__headline-wrap');
-
-    /* Fade out form elements gracefully */
-    var toFade = [btn, pwWrap, hint];
-    toFade.forEach(function(el) {
-      if (!el) return;
-      el.style.transition = 'opacity 0.5s ease';
-      el.style.opacity    = '0';
-      el.style.pointerEvents = 'none';
-    });
-
-    /* Status messages cycling */
-    var msgs  = ['Verifying membership…', 'Cultivating access…', 'Opening the vault…'];
-    var mIdx  = 0;
-    status.textContent = msgs[0];
-    status.classList.add('active');
-    var statusTimer = setInterval(function() {
-      mIdx++;
-      if (mIdx < msgs.length) {
-        status.textContent = msgs[mIdx];
-      }
-    }, 800);
-
-    /* Trigger botanical bloom after short delay */
-    setTimeout(function() {
-      if (botanical) botanical.classList.add('blooming');
-    }, 400);
-
-    /* Final reveal */
-    setTimeout(function() {
-      clearInterval(statusTimer);
-      status.textContent = 'Welcome to the Club';
-      status.style.fontStyle   = 'italic';
-      status.style.letterSpacing = '0.08em';
-      status.style.fontSize    = '0.65rem';
-      status.style.color       = '#EDE8DC';
-      status.style.fontFamily  = "'Cormorant Garamond', serif";
-
-      setTimeout(function() {
-        gate.classList.add('unlocking');
-        setTimeout(function() {
-          gate.style.display = 'none';
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }, 1400);
-      }, 900);
-    }, 2800);
-  }
-
-  /* ── Access denied feedback ─────────────────────────────── */
-  function showDenied() {
-    var input  = document.getElementById('gate-password-input');
-    var error  = document.getElementById('gate-input-error');
-    var status = document.getElementById('gate-status');
-    var btn    = document.getElementById('gate-btn');
-
-    status.textContent = 'Incorrect code — please try again';
-    status.style.color = '#c8876a';
-
-    if (input) {
-      input.classList.add('denied');
-      input.value = '';
-      setTimeout(function() { input.focus(); }, 50);
-    }
-    if (error) error.textContent = 'That code is not current';
-
-    setTimeout(function() {
-      if (input) input.classList.remove('denied');
-      if (error) error.textContent = '';
-      status.textContent = 'Enter your access code below';
-      status.style.color = '';
-      btn.disabled       = false;
-    }, 2200);
-  }
-
-  /* ── Main entry point (called by button onclick) ─────────── */
-  window.crackTheVault = function() {
-    var input   = document.getElementById('gate-password-input');
-    var entered = input ? input.value.trim() : '';
-    var btn     = document.getElementById('gate-btn');
-
-    if (!entered) {
-      if (input) { input.focus(); }
-      return;
-    }
-
-    btn.disabled = true;
-    try { localStorage.setItem(AUTH_KEY, '1'); } catch(e) {}
-    playUnlockAnimation();
-  };
-
-  /* ── Enter key support ───────────────────────────────────── */
-  document.addEventListener('DOMContentLoaded', function() {
-    var input = document.getElementById('gate-password-input');
-    if (input) {
-      input.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter') window.crackTheVault();
-      });
-      /* Auto-focus the input if gate is visible */
-      try {
-        if (localStorage.getItem(AUTH_KEY) !== '1') {
-          setTimeout(function() { input.focus(); }, 600);
-        }
-      } catch(e) {}
-    }
-  });
-})();
-</script>
-{%- endif -%}
-
+{%- comment -%} The members-only entry screen was removed in Dec 2026 when the Club became the whole store. {%- endcomment -%}
 
 <!-- ============================================================
      SHARED ENTRY PANEL STYLES
