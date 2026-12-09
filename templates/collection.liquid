@@ -208,7 +208,7 @@
 {%- assign hero_src = '' -%}
 {%- if wrc_banner != '' -%}
   {%- assign hero_src = wrc_banner -%}
-{%- elsif collection.image and is_wrc == false -%}
+{%- elsif collection.image and is_wrc == false and collection.handle != 'merch' -%}
   {%- assign hero_src = collection.image | img_url: '2000x' -%}
 {%- endif -%}
 
