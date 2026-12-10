@@ -1,0 +1,61 @@
+{%- comment -%}
+  Floating link to the Australian Genetic Reserve (replaced the AGR menu tab,
+  Dec 2026). Bottom-left so it never sits on the back-to-top button. Shows the
+  seal only; the "Looking for genetics?" label slides out on hover/focus, and
+  once per visit on its own for a few seconds so people notice it.
+{%- endcomment -%}
+<a class="agr-float" id="agr-float"
+   href="https://australiangeneticreserve.site"
+   target="_blank" rel="noopener"
+   aria-label="Looking for genetics? Find them at the Australian Genetic Reserve (opens in a new tab)">
+  <img class="agr-float__seal" src="{{ 'agr-seal.png' | asset_url }}" alt="" width="48" height="48" loading="lazy">
+  <span class="agr-float__label" aria-hidden="true">
+    <span class="agr-float__q">Looking for genetics?</span>
+    <span class="agr-float__a">Find them at the Reserve &rarr;</span>
+  </span>
+</a>
+<style>
+  .agr-float {
+    position: fixed; left: 20px; bottom: 24px; z-index: 900;
+    display: flex; align-items: center;
+    height: 52px; padding: 2px; border-radius: 999px;
+    background: #0B0B0A; border: 1px solid rgba(185,163,106,.55);
+    box-shadow: 0 6px 22px rgba(0,0,0,.55);
+    color: #EDE8DC; text-decoration: none;
+    transition: border-color .25s ease, box-shadow .25s ease;
+  }
+  .agr-float__seal { width: 46px; height: 46px; border-radius: 50%; display: block; flex: none; }
+  .agr-float__label {
+    display: flex; flex-direction: column; justify-content: center;
+    max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0;
+    transition: max-width .35s ease, opacity .25s ease, padding .35s ease;
+    font-family: 'Montserrat', sans-serif; line-height: 1.25;
+  }
+  .agr-float__q { font-size: .72rem; font-weight: 500; letter-spacing: .04em; color: #EDE8DC; }
+  .agr-float__a { font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: #B9A36A; }
+  .agr-float:hover, .agr-float:focus-visible, .agr-float.is-open {
+    border-color: #B9A36A; box-shadow: 0 6px 26px rgba(185,163,106,.18);
+  }
+  .agr-float:hover .agr-float__label,
+  .agr-float:focus-visible .agr-float__label,
+  .agr-float.is-open .agr-float__label { max-width: 260px; opacity: 1; padding: 0 18px 0 12px; }
+  @media (max-width: 749px) {
+    .agr-float { left: 14px; bottom: 14px; height: 44px; }
+    .agr-float__seal { width: 38px; height: 38px; }
+    .agr-float__q { font-size: .66rem; }
+    .agr-float__a { font-size: .56rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .agr-float, .agr-float__label { transition: none; }
+  }
+  @media print { .agr-float { display: none; } }
+</style>
+<script>
+  (function () {
+    var el = document.getElementById('agr-float');
+    if (!el) return;
+    try { if (sessionStorage.getItem('agrFloatSeen')) return; sessionStorage.setItem('agrFloatSeen', '1'); } catch (e) {}
+    setTimeout(function () { el.classList.add('is-open'); }, 2500);
+    setTimeout(function () { el.classList.remove('is-open'); }, 8500);
+  })();
+</script>

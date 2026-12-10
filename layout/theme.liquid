@@ -56,11 +56,11 @@
   {%- endcomment -%}
   {%- assign home_description = '' -%}
   {%- if template.name == 'index' -%}
-    {%- assign home_description = 'Australian streetwear for growers. Heavyweight hoodies, tees and headwear, made to order and shipped Australia-wide.' -%}
+    {%- assign home_description = 'Australian streetwear for growers. Heavyweight tees, hoodies, denim and headwear, made to order and shipped worldwide.' -%}
   {%- endif -%}
   {%- assign meta_description = home_description | default: page_description
       | default: shop.description
-      | default: 'Australian streetwear for growers. Heavyweight hoodies, tees and headwear, made to order and shipped Australia-wide.' -%}
+      | default: 'Australian streetwear for growers. Heavyweight tees, hoodies, denim and headwear, made to order and shipped worldwide.' -%}
   <meta name="description" content="{{ meta_description | escape }}">
 
   <!-- Canonical URL -->
@@ -362,6 +362,9 @@
   {% section 'footer' %}
 
   {%- comment -%} Vault Radio retired with The Wild Vault (Dec 2026). {%- endcomment -%}
+
+  <!-- ── AGR FLOATING LINK ── -->
+  {% render 'agr-float' %}
 
   <!-- ── BACK TO TOP ── -->
   <button id="back-to-top" class="back-to-top" aria-label="Back to top" style="display:none">
