@@ -15,13 +15,17 @@
 
       <!-- Desktop nav -->
       <nav class="cg-header__nav" aria-label="Cultivators Club navigation">
-        <a href="/collections/core" class="cg-nav__link">The Core</a>
-        <a href="/collections/the-uniform" class="cg-nav__link">The Uniform</a>
-        <a href="/collections/collabs" class="cg-nav__link">Collabs</a>
-        <a href="/collections/club-accessories" class="cg-nav__link">Accessories</a>
-        <a href="/collections/the-cultivators-club" class="cg-nav__link">Shop All</a>
-        <a href="/collections/merch" class="cg-nav__link">WRC</a>
-        <a href="https://australiangeneticreserve.site" class="cg-nav__link cg-nav__link--vault" target="_blank" rel="noopener">AGR</a>
+        {%- comment -%}
+          Driven by the Main menu (Online Store > Navigation) so the menu can
+          be changed in Shopify admin. Links to other sites open in a new tab.
+        {%- endcomment -%}
+        {%- for link in linklists['main-menu'].links -%}
+          {%- if link.url contains '://' -%}
+            <a href="{{ link.url }}" class="cg-nav__link cg-nav__link--vault" target="_blank" rel="noopener">{{ link.title }}</a>
+          {%- else -%}
+            <a href="{{ link.url }}" class="cg-nav__link{% if link.active %} cg-nav__link--active{% endif %}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          {%- endif -%}
+        {%- endfor -%}
       </nav>
 
       <!-- Actions -->
@@ -145,12 +149,14 @@
     transition: transform 0.35s ease;
   }
 
-  .cg-nav__link:hover {
+  .cg-nav__link:hover,
+  .cg-nav__link--active {
     color: #EDE8DC;
     text-shadow: none;
   }
 
-  .cg-nav__link:hover::after { transform: scaleX(1); }
+  .cg-nav__link:hover::after,
+  .cg-nav__link--active::after { transform: scaleX(1); }
 
   .cg-nav__link--vault {
     color: rgba(168, 159, 140, 0.55);
