@@ -449,9 +449,9 @@
   border-bottom-color: rgba(237, 232, 220, 0.4);
 }
 
-/* ── Tiered hub: The Core leads, the three sub-ranges sit beneath ── */
+/* ── Tiered hub: The Core leads, the two sub-ranges sit beneath ── */
 .club-entries--tiered {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
 }
 
 /* Spans the row and paints it, so the space either side of the half-width
@@ -686,7 +686,6 @@
 {%- if is_hub -%}
 {%- assign uniform_col = collections['the-uniform'] -%}
 {%- assign core_col    = collections['core'] -%}
-{%- assign collabs_col = collections['collabs'] -%}
 {%- assign access_col  = collections['club-accessories'] -%}
 <div class="section club-hub" style="padding-top:0;">
   <div class="page-width" style="padding-left:0;padding-right:0;max-width:100%;">
@@ -770,38 +769,6 @@
           <p class="club-entry__eyebrow">Apparel Only</p>
           <h3 class="club-entry__title"><em>Clothing</em></h3>
           <p class="club-entry__desc">Tees, hoodies, outerwear and denim. The clothing side of the club — everything you actually wear.</p>
-          <div class="club-entry__foot">
-            <span class="club-entry__cta">
-              Explore
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <!-- ── COLLABS ── -->
-      <a href="/collections/collabs" class="club-entry club-entry--collabs" aria-label="Enter The Collabs">
-        <div class="club-entry__visual">
-          {%- if collabs_col.image -%}
-            <img src="{{ collabs_col.image | img_url: '1200x800', crop: 'center' }}"
-                 alt="{{ collabs_col.title | escape }}"
-                 width="1200" height="800" loading="lazy">
-          {%- elsif collabs_col.products.first.featured_image -%}
-            <img src="{{ collabs_col.products.first.featured_image | img_url: '1200x800', crop: 'center' }}"
-                 alt="{{ collabs_col.title | escape }}"
-                 width="1200" height="800" loading="lazy">
-          {%- else -%}
-            <div class="club-entry__no-img" aria-hidden="true"></div>
-          {%- endif -%}
-          <div class="club-entry__overlay"></div>
-        </div>
-        <div class="club-entry__body">
-          <p class="club-entry__eyebrow">Limited Team-Ups</p>
-          <h3 class="club-entry__title">The<br><em>Collabs</em></h3>
-          <p class="club-entry__desc">Limited team-ups with the brands and artists we rate. Here for the season, then retired for good.</p>
           <div class="club-entry__foot">
             <span class="club-entry__cta">
               Explore

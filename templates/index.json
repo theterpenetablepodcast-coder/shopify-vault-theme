@@ -17,9 +17,7 @@
         "collection": "core",
         "product_count": 8,
         "shop_label": "The Range",
-        "shop_heading": "Core",
-        "contact_endpoint": "https://otirfjsyokyqwlunppzw.supabase.co/functions/v1/contact-form",
-        "contact_key": "sb_publishable_o06_SY4AHRIzOOLUSH93-g_Ipis-n8I"
+        "shop_heading": "Core"
       }
     }
   },

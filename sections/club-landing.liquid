@@ -5,7 +5,7 @@
   to everyone now. Styles are scoped under .ccl so they can't leak into the
   rest of the theme. (Monogram and signature PNGs are shown unfiltered.)
 
-  The contact form still posts to the Club's Supabase `contact-form` function,
+  The contact form is a native Shopify contact form,
   which emails the Club inbox. Newsletter signup lives in the footer.
 {%- endcomment -%}
 {%- assign feature = collections[section.settings.collection] -%}
@@ -86,10 +86,10 @@
       <h3 class="ccl-pillar__title">Clothing</h3>
       <p class="ccl-pillar__body">Tees, hoodies, outerwear and denim in continuous stock. The wardrobe that never disappears &mdash; built to anchor everything else you own.</p>
     </a>
-    <a class="ccl-pillar" href="/collections/collabs">
+    <a class="ccl-pillar" href="/collections/club-accessories">
       <span class="ccl-pillar__num">03</span>
-      <h3 class="ccl-pillar__title">Collabs</h3>
-      <p class="ccl-pillar__body">Limited team-ups with the brands and artists we rate. Here for the season, then retired for good.</p>
+      <h3 class="ccl-pillar__title">Accessories</h3>
+      <p class="ccl-pillar__body">Caps, bags, footwear and the bits that travel with you. Made to be used, not saved.</p>
     </a>
   </div>
 
@@ -109,50 +109,28 @@
     <p class="ccl-wrc">Also from the grower behind the Club &mdash; <a href="/collections/merch">WildRoot Cultivars</a></p>
   </section>
 
-  {%- if section.settings.contact_endpoint != blank -%}
   <section class="ccl-contact" id="contact">
     <div class="ccl-ornament"><span></span><i></i><span></span></div>
     <span class="ccl-label">Get in Touch</span>
     <h2 class="ccl-h2">Say <em>Hello</em></h2>
     <p class="ccl-contact__sub">Questions, collabs, or just want to talk cultivation? Drop us a line and we'll get back to you.</p>
-    <form class="ccl-contact__form" id="cclContact" novalidate>
+    {%- form 'contact', id: 'cclContact', class: 'ccl-contact__form' -%}
+      <input type="hidden" name="contact[source]" value="Cultivators Club homepage">
       <div class="ccl-contact__row">
-        <input type="text" name="name" placeholder="Your name" autocomplete="name" aria-label="Your name">
-        <input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email">
+        <input type="text" name="contact[name]" value="{{ form.name | escape }}" placeholder="Your name" autocomplete="name" aria-label="Your name">
+        <input type="email" name="contact[email]" value="{{ form.email | escape }}" placeholder="your@email.com" autocomplete="email" required aria-label="Email">
       </div>
-      <textarea name="message" placeholder="Your message" required aria-label="Message"></textarea>
-      <input type="text" name="website" class="ccl-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <textarea name="contact[body]" placeholder="Your message" required aria-label="Message">{{ form.body | escape }}</textarea>
       <button class="ccl-btn" type="submit"><span>Send Message</span></button>
-    </form>
-    <p class="ccl-contact__msg" id="cclContactMsg" role="status"></p>
+      <div class="ccl-contact__msg" role="status">
+        {%- if form.posted_successfully? -%}
+          Message sent. We'll be in touch.
+        {%- elsif form.errors -%}
+          Please check your email and message, then try again.
+        {%- endif -%}
+      </div>
+    {%- endform -%}
   </section>
-  <script>
-  (function () {
-    var form = document.getElementById('cclContact');
-    if (!form) return;
-    var ENDPOINT = {{ section.settings.contact_endpoint | json }};
-    var KEY = {{ section.settings.contact_key | default: '' | json }};
-    var msg = document.getElementById('cclContactMsg');
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var d = { name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim(), website: form.website.value, source: 'shopify-home' };
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { msg.textContent = 'Please enter a valid email.'; return; }
-      if (d.message.length < 2) { msg.textContent = 'Please enter a message.'; return; }
-      msg.textContent = 'Sending…';
-      var headers = { 'Content-Type': 'application/json' };
-      if (KEY) { headers['apikey'] = KEY; headers['Authorization'] = 'Bearer ' + KEY; }
-      fetch(ENDPOINT, { method: 'POST', headers: headers, body: JSON.stringify(d) })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
-        .then(function (res) {
-          if (!res.ok || res.j.ok === false) { msg.textContent = res.j.error || 'Something went wrong. Please try again.'; return; }
-          msg.textContent = "Message sent. We'll be in touch.";
-          form.reset();
-        })
-        .catch(function () { msg.textContent = 'Something went wrong. Please try again.'; });
-    });
-  })();
-  </script>
-  {%- endif -%}
 
 </div>
 
@@ -295,9 +273,7 @@
     { "type": "collection", "id": "collection", "label": "Featured collection" },
     { "type": "range", "id": "product_count", "label": "Products shown", "min": 2, "max": 12, "step": 2, "default": 8 },
     { "type": "text", "id": "shop_label", "label": "Shop label", "default": "The Range" },
-    { "type": "text", "id": "shop_heading", "label": "Shop heading", "default": "Core" },
-    { "type": "text", "id": "contact_endpoint", "label": "Contact form endpoint", "info": "Supabase contact-form function. Clear to hide the contact form." },
-    { "type": "text", "id": "contact_key", "label": "Contact form publishable key" }
+    { "type": "text", "id": "shop_heading", "label": "Shop heading", "default": "Core" }
   ],
   "presets": [{ "name": "Club landing" }]
 }
