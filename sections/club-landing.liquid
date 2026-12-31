@@ -10,7 +10,7 @@
 <div class="cch">
   <section class="cch-hero">
     {%- if section.settings.video_url != blank -%}
-      <video class="cch-hero__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <video class="cch-hero__video" autoplay muted loop playsinline preload="metadata" poster="{{ 'cc-hero-poster.jpg' | asset_url }}" aria-hidden="true">
         <source src="{{ section.settings.video_url }}" type="video/mp4">
       </video>
     {%- endif -%}

@@ -249,7 +249,7 @@
   <div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cdr-title">
     <div class="cart-drawer__header">
       <div>
-        <span class="cart-drawer__title" id="cdr-title">YOUR CART</span>
+        <span class="cart-drawer__title" id="cdr-title">Your cart</span>
         <span class="cart-drawer__item-count" id="cdr-count"></span>
       </div>
       <button class="cart-drawer__close" id="cdr-close" aria-label="Close cart">
@@ -264,16 +264,16 @@
         <span class="cart-drawer__subtotal-label">SUBTOTAL</span>
         <span class="cart-drawer__subtotal-val" id="cdr-subtotal">—</span>
       </div>
-      <p class="cart-drawer__ship-note">SHIPPING CALCULATED AT CHECKOUT</p>
+      <p class="cart-drawer__ship-note">Shipping calculated at checkout</p>
       <button type="button" class="btn btn--primary cart-drawer__checkout-btn" id="cdr-checkout">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <rect x="3" y="11" width="18" height="11" rx="2"/>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
         </svg>
-        SECURE CHECKOUT
+        Checkout
       </button>
       {%- render 'card-via-paypal' -%}
-      <a href="{{ routes.cart_url }}" class="btn btn--outline cart-drawer__view-cart">VIEW FULL CART</a>
+      <a href="{{ routes.cart_url }}" class="btn btn--outline cart-drawer__view-cart">View full cart</a>
     </div>
   </div>
   <div id="cdr-overlay" class="cart-drawer-overlay" aria-hidden="true"></div>

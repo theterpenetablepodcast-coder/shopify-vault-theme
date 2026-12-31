@@ -98,3 +98,22 @@
 /* Everything is simply there: no slide-in or fade-in while scrolling */
 .cg-page [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 .cg-page .cgc-form .cch-btn { font-family: 'Montserrat', sans-serif; font-size: .88rem; }
+
+
+/* Size charts: the printers paste in white cells and fixed widths; make them readable */
+.cg-page .accordion-body table { height: auto !important; width: 100% !important; margin: 8px 0 20px; }
+.cg-page .accordion-body tr { height: auto !important; }
+.cg-page .accordion-body td, .cg-page .accordion-body th { background: transparent !important; width: auto !important; min-width: 0 !important; height: auto !important; padding: 9px 12px !important; border: 0 !important; border-bottom: 1px solid rgba(237,232,220,.16) !important; color: #EDE8DC !important; font-size: .8rem !important; text-align: left !important; }
+.cg-page .accordion-body h1, .cg-page .accordion-body h2, .cg-page .accordion-body h3 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 500; letter-spacing: 0; line-height: 1.5; text-transform: none; }
+.cg-page .accordion-body a { color: #EDE8DC; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Cart, search, error and info pages match the rest of the store */
+.cg-page .btn { border-radius: 0; font-family: 'Montserrat', sans-serif; font-size: .88rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.cg-page .btn:hover { transform: none; box-shadow: none; }
+.cg-page .btn::before { display: none; }
+.cg-page main .section-title { font-family: 'Montserrat', sans-serif !important; font-size: 1.6rem !important; font-weight: 500 !important; letter-spacing: 0 !important; text-transform: none !important; }
+.cg-page .cart-header, .cg-page .cart-summary__title, .cg-page .cart-summary__label, .cg-page .cart-summary__val, .cg-page .discount-row__label, .cg-page .cart-drawer__title, .cg-page .cart-drawer__ship-note, .cg-page .cart-drawer__subtotal-label { font-family: 'Montserrat', sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; }
+.cg-page .search-page__field, .cg-page .search-page__submit { border-radius: 0; }
+.cg-page .share-btn { border-radius: 0; letter-spacing: 0; text-transform: none; }
+.cg-page .sticky-atc__title { font-family: 'Montserrat', sans-serif; font-size: .82rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.cg-page .sticky-atc__price { font-size: .82rem; color: #EDE8DC; }

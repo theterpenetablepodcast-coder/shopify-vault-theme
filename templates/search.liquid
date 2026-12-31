@@ -30,7 +30,7 @@
   <div class="page-width">
 
     <div class="section-header" data-reveal>
-      <h1 class="section-title">SEARCH</h1>
+      <h1 class="section-title">Search</h1>
     </div>
 
     <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
@@ -52,7 +52,7 @@
         {%- if shown_count > 0 -%}
           <span class="search-page__count">{{ shown_count }}</span> {% if shown_count == 1 %}result{% else %}results{% endif %} for “<span class="search-page__terms">{{ search.terms | escape }}</span>”
         {%- else -%}
-          No results for “<span class="search-page__terms">{{ search.terms | escape }}</span>”. Try another word, or <a href="/collections/merch">browse Clothing</a>.
+          No results for “<span class="search-page__terms">{{ search.terms | escape }}</span>”. Try another word, or <a href="/collections/core">browse everything</a>.
         {%- endif -%}
       </p>
 

@@ -357,7 +357,7 @@
             /* The cart drawer opening is the confirmation. A toast fired as
                well, and on phones it sat over the open drawer, covering its
                View Cart button. Pages without the drawer still get one. */
-            if (!window.VaultTheme.openDrawer) showToast('ADDED: ' + item.title.substring(0, 42).toUpperCase());
+            if (!window.VaultTheme.openDrawer) showToast('Added: ' + item.title.substring(0, 42));
 
             // Refresh cart state, open drawer
             return fetch('/cart.js').then(r => r.json());
@@ -1169,7 +1169,7 @@
           <rect x="3" y="11" width="18" height="11" rx="2"/>
           <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
         </svg>
-        <span class="sticky-atc__label">ADD TO CART</span>
+        <span class="sticky-atc__label">Add to cart</span>
       </button>`;
     document.body.appendChild(bar);
 
@@ -1190,7 +1190,7 @@
     const variantEl = qs('.sticky-atc__variant', bar);
 
     function syncBar() {
-      labelEl.textContent = chosen ? 'ADD TO CART' : 'SELECT SIZE';
+      labelEl.textContent = chosen ? 'Add to cart' : 'Select size';
       const picked = qsa('.variant-btns').map(g => {
         const a = qs('.variant-btn.active', g);
         return a ? a.dataset.value : null;
