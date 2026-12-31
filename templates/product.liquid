@@ -291,7 +291,7 @@
 
               {%- if is_club_product -%}
                 <button type="submit" class="btn btn--cg atc-btn" data-atc>
-                  <em>Secure Yours</em>
+                  Add to cart
                 </button>
               {%- else -%}
                 <button type="submit" class="btn btn--primary atc-btn" data-atc>
@@ -453,8 +453,7 @@
 
     {%- if is_club_product -%}
       <div style="text-align:left;margin-bottom:40px;">
-        <p style="font-family:'Montserrat',sans-serif;font-size:0.48rem;font-weight:500;letter-spacing:0.4em;color:#A89F8C;text-transform:uppercase;margin:0 0 14px;opacity:0.8;">{{ related_collection.title }}</p>
-        <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:300;color:#EDE8DC;letter-spacing:0.02em;margin:0;">You May Also <em style="font-style:italic;">Like</em></h2>
+        <h2 class="cgc-related">You may also like</h2>
       </div>
     {%- else -%}
       <div class="section-header" style="margin-bottom:40px;">
@@ -463,9 +462,11 @@
       </div>
     {%- endif -%}
 
-    <div class="product-grid{% if is_club_product %} product-grid--club{% endif %}" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));">
-      {%- for rel in related_collection.products limit: 4 -%}
-        {%- unless rel.id == product.id -%}
+    <div class="product-grid{% if is_club_product %} product-grid--club{% endif %}" >
+      {%- assign rel_shown = 0 -%}
+      {%- for rel in related_collection.products limit: 5 -%}
+        {%- unless rel.id == product.id or rel_shown == 4 -%}
+          {%- assign rel_shown = rel_shown | plus: 1 -%}
           {%- render 'product-card', product: rel, show_vendor: true, allow_club: is_club_product -%}
         {%- endunless -%}
       {%- endfor -%}

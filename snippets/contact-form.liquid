@@ -1,0 +1,13 @@
+{%- comment -%} Emails the Club inbox. Moved here from the homepage, Dec 2026. {%- endcomment -%}
+{%- form 'contact', id: 'cclContact', class: 'cgc-form' -%}
+  <input type="hidden" name="contact[source]" value="Cultivators Club contact page">
+  {%- if form.posted_successfully? -%}
+    <p class="cgc-form__msg" role="status">Message sent. We'll be in touch.</p>
+  {%- elsif form.errors -%}
+    <p class="cgc-form__msg" role="alert">Please check your email and message, then try again.</p>
+  {%- endif -%}
+  <label>Your name<input type="text" name="contact[name]" value="{{ form.name | escape }}" autocomplete="name"></label>
+  <label>Email<input type="email" name="contact[email]" value="{{ form.email | escape }}" autocomplete="email" required></label>
+  <label>Message<textarea name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea></label>
+  <button class="cch-btn" type="submit">Send message</button>
+{%- endform -%}

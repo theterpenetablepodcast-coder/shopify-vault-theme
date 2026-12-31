@@ -49,6 +49,27 @@
     assign is_new = true
   endif
 -%}
+{%- comment -%} Tiles show a clean product photo, not the advert artwork. {%- endcomment -%}
+{%- capture card_photo_ids -%}{%- render 'card-photo-ids' -%}{%- endcapture -%}
+{%- assign card_photo_ids = card_photo_ids | strip | split: ',' -%}
+{%- assign card_photo = nil -%}
+{%- for m in product.media -%}
+  {%- assign mid = m.id | append: '' -%}
+  {%- if card_photo_ids contains mid -%}
+    {%- assign card_photo = m.preview_image -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if card_photo == nil -%}
+  {%- for m in product.media -%}
+    {%- if m.alt contains 'Product mockup' -%}
+      {%- assign card_photo = m.preview_image -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if card_photo != nil -%}{%- assign featured_image = card_photo -%}{%- endif -%}
+
 {%- assign is_past_drop = false -%}
 {%- if product.tags contains 'past drop' or product.tags contains 'past-drop' -%}
   {%- assign is_past_drop = true -%}
@@ -72,8 +93,8 @@
   <div class="vault-card__image-wrap">
     {%- if featured_image -%}
       <a href="{{ product_url }}" tabindex="-1" aria-hidden="true">
-        <img src="{{ featured_image | img_url: '600x600', crop: 'center' }}"
-             alt="{{ featured_image.alt | escape }}"
+        <img src="{{ featured_image | image_url: width: 800 }}"
+             alt="{{ product.title | escape }}"
              width="600"
              height="600"
              loading="lazy">

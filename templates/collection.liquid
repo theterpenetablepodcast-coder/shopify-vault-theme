@@ -244,7 +244,7 @@
 {%- assign show_title = true -%}
 {%- if wrc_banner != '' -%}{%- assign show_title = false -%}{%- endif -%}
 
-<div style="background:{% if is_club %}#080808{% else %}var(--clr-black){% endif %};
+<div class="cgc-head" style="background:{% if is_club %}#080808{% else %}var(--clr-black){% endif %};
             padding:{% if hero_src != '' %}clamp(18px,3vw,28px){% else %}clamp(40px,6vw,72px){% endif %} 0 clamp(20px,3vw,32px);
             border-bottom:1px solid {% if is_club %}rgba(184,168,130,0.12){% else %}var(--clr-border){% endif %};text-align:center;">
   <div class="page-width">
@@ -845,11 +845,11 @@
 {%- assign all_note     = 'Every piece, every range.' -%}
 
 {%- comment -%}
-  Club grids keep 24 a page. Wild Vault collections show up to 48, which
+  Every collection shows up to 48 a page, which
   puts all of Clothing on one page so the tabs can filter all of it.
 {%- endcomment -%}
 {%- assign page_size = 48 -%}
-{%- if is_club -%}{%- assign page_size = 24 -%}{%- endif -%}
+{%- if is_club -%}{%- assign page_size = 48 -%}{%- endif -%}
 
 {%- paginate collection.products by page_size -%}
 
@@ -906,6 +906,8 @@
         <p class="line-note" data-line-note>{{ gear_all }}</p>
       {%- endif -%}
     {%- endif -%}
+
+    {%- if is_club -%}{%- render 'group-tabs', products: collection.products, url: collection.url -%}{%- endif -%}
 
     <div class="collection-layout">
 
@@ -1015,7 +1017,7 @@
         <div class="collection-toolbar">
           <p class="collection-count">
             {%- if is_club -%}
-              <span>{{ collection.products_count }}</span> ITEMS SECURED
+              <span data-item-count>{{ collection.products_count }}</span> <span data-item-count-word>{% if collection.products_count == 1 %}item{% else %}items{% endif %}</span>
             {%- else -%}
               <span data-item-count>{{ collection.products_count }}</span> <span data-item-count-word>{% if collection.products_count == 1 %}item{% else %}items{% endif %}</span>
             {%- endif -%}
@@ -1068,6 +1070,7 @@
                   {%- endcase -%}
                 {%- endfor -%}
               {%- endif -%}
+              {%- if is_club -%}{%- capture card_lines -%}{%- render 'product-group', product: product -%}{%- endcapture -%}{%- endif -%}
               {%- render 'product-card', product: product, show_vendor: true, allow_club: is_club, lines: card_lines -%}
             {%- endfor -%}
           </div>

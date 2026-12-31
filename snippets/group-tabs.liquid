@@ -1,0 +1,22 @@
+{%- comment -%} Tabs for the groups this collection really has. vault.js filters the grid. {%- endcomment -%}
+{%- assign keys = 'tees,hoodies,bottoms,headwear,shoes,gear' | split: ',' -%}
+{%- assign labels = 'Tees|Hoodies & Jackets|Bottoms|Headwear|Shoes|Bags & Mats' | split: '|' -%}
+{%- capture found -%},{%- for product in products -%}{%- render 'product-group', product: product -%},{%- endfor -%}{%- endcapture -%}
+{%- assign groups = 0 -%}
+{%- for k in keys -%}
+  {%- assign needle = ',' | append: k | append: ',' -%}
+  {%- if found contains needle -%}{%- assign groups = groups | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- if groups > 1 -%}
+  <nav class="line-tabs" aria-label="Product types" data-line-filter>
+    <div class="line-tabs__track">
+      <a href="{{ url }}" class="line-tab is-active" data-line="all" aria-current="true">All</a>
+      {%- for k in keys -%}
+        {%- assign needle = ',' | append: k | append: ',' -%}
+        {%- if found contains needle -%}
+          <a href="{{ url }}?line={{ k }}" class="line-tab" data-line="{{ k }}">{{ labels[forloop.index0] | escape }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </nav>
+{%- endif -%}

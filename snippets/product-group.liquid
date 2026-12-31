@@ -1,0 +1,14 @@
+{%- comment -%}
+  Which tab a product sits under on collection pages, worked out from its
+  link name and product type so nothing needs tagging. Prints one key or
+  nothing (then it only shows under All).
+{%- endcomment -%}
+{%- assign h = product.handle -%}
+{%- assign t = product.type | downcase -%}
+{%- if h contains 'hoodie' or h contains 'windbreaker' or h contains 'sweater' or h contains 'jacket' or h contains 'crewneck' -%}hoodies
+{%- elsif h contains 'jeans' or h contains 'trackies' or h contains 'shorts' or h contains 'pants' -%}bottoms
+{%- elsif h contains 'sneaker' or h contains 'slides' or t contains 'shoe' -%}shoes
+{%- elsif h contains 'snapback' or h contains 'beanie' or h contains 'wrap' or t == 'hat' -%}headwear
+{%- elsif h contains 'bag' or h contains '-mat' or t == 'mat' -%}gear
+{%- elsif h contains 'tee' or h contains 'tank' or t contains 'shirt' -%}tees
+{%- endif -%}

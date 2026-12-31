@@ -12,6 +12,7 @@
     <div class="page-content rte">
       {{ page.content }}
     </div>
+    {%- if page.handle == 'contact' -%}{%- render 'contact-form' -%}{%- endif -%}
 
   </div>
 </div>
