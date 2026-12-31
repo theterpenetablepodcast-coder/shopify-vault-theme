@@ -1,0 +1,38 @@
+{%- comment -%}
+  Approximate Australian shipping for one item, in AUD, so the cost is no
+  surprise at checkout. Figures come from the store's shipping profiles
+  (Dec 2026). Most are set in US dollars, hence "about".
+  A product that is not listed shows nothing. Usage:
+  render 'shipping-estimate', product: product
+{%- endcomment -%}
+{%- liquid
+  assign ship_au = ''
+  case product.handle
+    when 'sylg-tee'
+      assign ship_au = '7'
+    when 'wrc-utility-cargo-shorts'
+      assign ship_au = '8'
+    when 'wrc-stamp-sweater', 'oversized-wrc-stamp-tee', 'no-crime-tee', 'green-eggs-and-hash', 'tropic-bay-temptress-tee'
+      assign ship_au = '9'
+    when 'trim-tee', 'craft-over-clout-tee'
+      assign ship_au = '10'
+    when 'wrc-stamp-fleece-trackies', 'cultivators-club-vintage-wash-jeans'
+      assign ship_au = '11'
+    when 'the-cc-tee', 'the-manifesto-tee', 'stacked-tee', 'the-signature-tee', 'women-s-signature-tee', 'keeper-tee-selection-series', 'unisex-signature-tank'
+      assign ship_au = '12'
+    when 'the-cultivators-wrap', 'cultivators-club-lad-bag-trapper-s-pack', 'monogram-snapback', 'cc-monogram-cuffed-beanie', 'cultivators-club-session-mat'
+      assign ship_au = '12'
+    when 'cultivators-club-sneaker', 'cc-monogram-tent-slides'
+      assign ship_au = '14'
+    when 'members-windbreaker', 'stacked-hoodie', 'the-trim-hoodie', 'we-cultivate-culture-hoodie'
+      assign ship_au = '19'
+  endcase
+-%}
+{%- if ship_au != '' -%}
+  <p class="card-via-paypal">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M2 6h12v10H2zM14 10h4l4 3v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+    </svg>
+    <span><strong>Shipping in Australia:</strong> about ${{ ship_au }} for this item. Other countries are shown at checkout.</span>
+  </p>
+{%- endif -%}
