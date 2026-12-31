@@ -18,9 +18,9 @@
 
             <!-- Table header -->
             <div class="cart-header">
-              <span>ITEM</span>
-              <span style="text-align:center;">QTY</span>
-              <span style="text-align:center;">PRICE</span>
+              <span>Item</span>
+              <span style="text-align:center;">Qty</span>
+              <span style="text-align:center;">Price</span>
               <span></span>
             </div>
 
@@ -84,7 +84,7 @@
             <!-- Cart note -->
             <div style="margin-top:24px;">
               <label for="cart-note"
-                     style="font-family:var(--font-label);font-size:0.65rem;color:var(--clr-silver-dim);letter-spacing:0.2em;text-transform:uppercase;display:block;margin-bottom:8px;">
+                     style="font-family:var(--font-label);font-size:0.82rem;color:#cfc9bc;display:block;margin-bottom:8px;">
                 Order note
               </label>
               <textarea id="cart-note"
@@ -96,31 +96,31 @@
 
             <!-- Update button -->
             <button type="submit" name="update" class="btn btn--outline" style="margin-top:16px;">
-              UPDATE CART
+              Update cart
             </button>
           </div>
 
           <!-- Summary sidebar -->
           <div class="cart-summary">
-            <h2 class="cart-summary__title">ORDER SUMMARY</h2>
+            <h2 class="cart-summary__title">Order summary</h2>
 
             <div class="cart-summary__row">
-              <span class="cart-summary__label">ITEMS</span>
+              <span class="cart-summary__label">Items</span>
               <span class="cart-summary__val">{{ cart.item_count }}</span>
             </div>
 
             <div class="cart-summary__row">
-              <span class="cart-summary__label">SUBTOTAL</span>
+              <span class="cart-summary__label">Subtotal</span>
               <span class="cart-summary__val">{{ cart.total_price | money }}</span>
             </div>
 
             <div class="cart-summary__row">
-              <span class="cart-summary__label">SHIPPING</span>
-              <span class="cart-summary__val" style="color:var(--clr-accent);">CALCULATED AT CHECKOUT</span>
+              <span class="cart-summary__label">Shipping</span>
+              <span class="cart-summary__val" style="color:var(--clr-accent);">Calculated at checkout</span>
             </div>
 
             <div class="cart-summary__total">
-              <span>TOTAL</span>
+              <span>Total</span>
               <span>{{ cart.total_price | money }}</span>
             </div>
 
@@ -135,7 +135,7 @@
 
             <!-- Discount code -->
             <div class="discount-row">
-              <label for="discount-code-input" class="discount-row__label">PROMO / DISCOUNT CODE</label>
+              <label for="discount-code-input" class="discount-row__label">Discount code</label>
               <div class="discount-row__wrap">
                 <input type="text"
                        id="discount-code-input"
@@ -143,7 +143,7 @@
                        placeholder="Enter code..."
                        autocomplete="off"
                        spellcheck="false">
-                <button type="button" class="discount-row__apply" id="discount-apply-btn">APPLY</button>
+                <button type="button" class="discount-row__apply" id="discount-apply-btn">Apply</button>
               </div>
               <p class="discount-row__msg" id="discount-msg" aria-live="polite"></p>
             </div>

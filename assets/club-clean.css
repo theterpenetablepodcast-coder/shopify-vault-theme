@@ -117,3 +117,10 @@
 .cg-page .share-btn { border-radius: 0; letter-spacing: 0; text-transform: none; }
 .cg-page .sticky-atc__title { font-family: 'Montserrat', sans-serif; font-size: .82rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .cg-page .sticky-atc__price { font-size: .82rem; color: #EDE8DC; }
+.cg-page .cart-header, .cg-page .cart-summary__title, .cg-page .cart-summary__label, .cg-page .cart-summary__val, .cg-page .discount-row__label { font-size: .85rem !important; color: #cfc9bc !important; }
+.cg-page .cart-item__title, .cg-page .cart-item__price, .cg-page .cart-summary__total, .cg-page .cart-summary__total span, .cg-page .cart-item__variant { font-family: 'Montserrat', sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #EDE8DC !important; }
+.cg-page .cart-item__title, .cg-page .cart-item__price { font-size: .92rem !important; font-weight: 500 !important; }
+.cg-page .cart-item__variant { font-size: .82rem !important; color: #a9a294 !important; }
+.cg-page .cart-summary__total span { font-size: 1.05rem !important; }
+.cg-page .cart-summary__title::after { display: none; }
+.cg-page .discount-row__apply { letter-spacing: 0; text-transform: none; font-size: .85rem; }
