@@ -137,7 +137,7 @@
   "shopify": {
     "checkout": {
       "payment": {
-        "card_security_notice": "Paying by card? Choose PayPal, then pay with your debit or credit card. All transactions are secure and encrypted."
+        "card_security_notice": "Paying by card? Choose PayPal, then check out as a guest with your debit or credit card. You can skip the PayPal sign-up. All transactions are secure and encrypted."
       }
     }
   }
