@@ -124,3 +124,9 @@
 .cg-page .cart-summary__total span { font-size: 1.05rem !important; }
 .cg-page .cart-summary__title::after { display: none; }
 .cg-page .discount-row__apply { letter-spacing: 0; text-transform: none; font-size: .85rem; }
+
+/* Slide-out cart */
+.cg-page .cart-drawer [class*="cart-drawer__item"], .cg-page .cart-drawer [class*="cdr-item"], .cg-page .cart-drawer__subtotal-val { font-family: 'Montserrat', sans-serif !important; letter-spacing: 0 !important; text-transform: none !important; color: #EDE8DC !important; font-size: .85rem !important; }
+.cg-page .cart-drawer__title { font-size: 1rem !important; font-weight: 500 !important; }
+.cg-page .cart-drawer__subtotal-label, .cg-page .cart-drawer__ship-note { font-size: .8rem !important; color: #cfc9bc !important; }
+.cg-page .cart-drawer__checkout-btn { background: #EDE8DC; }
