@@ -314,6 +314,7 @@
               <div class="product-form__accelerated">
                 {{ form | payment_button }}
               </div>
+              {%- render 'card-via-paypal' -%}
 
               <a href="{{ routes.cart_url }}" class="btn btn--outline" style="width:100%;justify-content:center;margin-top:10px;">
                 {%- if is_club_product -%}View Cart{%- else -%}VIEW CART{%- endif -%}

@@ -5237,3 +5237,20 @@ body:not(.cg-page) .thumb[data-media-type="external_video"]::after {
   .cart-item .qty-wrap { width: auto; }
   .cart-item .qty-btn { flex-shrink: 0; }
 }
+
+/* Cards go through PayPal: hint beside every checkout button. Inherits the
+   page's text colour so it reads on both light and dark pages. */
+.card-via-paypal {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 12px 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: left;
+}
+.card-via-paypal svg { flex: none; margin-top: 2px; }
+.card-via-paypal strong { font-weight: 700; }
+.cart-drawer .card-via-paypal { color: #EDE8DC; margin-top: 2px; }
