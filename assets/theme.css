@@ -5254,3 +5254,22 @@ body:not(.cg-page) .thumb[data-media-type="external_video"]::after {
 .card-via-paypal svg { flex: none; margin-top: 2px; }
 .card-via-paypal strong { font-weight: 700; }
 .cart-drawer .card-via-paypal { color: #EDE8DC; margin-top: 2px; }
+/* The card message itself: boxed so buyers do not skip it */
+.card-via-paypal--key,
+.cart-drawer .card-via-paypal--key {
+  gap: 12px;
+  margin: 14px 0;
+  padding: 13px 15px;
+  background: #1b1710;
+  border: 1px solid #C9A84C;
+  border-radius: 8px;
+  color: #F3EEE2;
+  font-size: 0.86rem;
+}
+.card-via-paypal--key svg { color: #E0BF63; }
+.card-via-paypal__title {
+  display: block;
+  margin-bottom: 3px;
+  color: #E0BF63;
+  font-size: 0.98rem;
+}
